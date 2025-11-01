@@ -53,7 +53,10 @@ class _MapPageState extends State<MapPage> {
   }
 
   void stopLocation() {
-    _positionStream?.cancel();
+    setState(() {
+      _polines.clear();
+      _positionStream?.cancel();
+    });
   }
 
   Future<void> checkPermission() async {
@@ -168,7 +171,7 @@ class _MapPageState extends State<MapPage> {
                   SizedBox(height: 20),
                   ElevatedButton.icon(
                     onPressed: () {
-                      // Optional: Add start navigation action
+                      startStreamLocation();
                     },
                     icon: Icon(Icons.navigation),
                     label: Text('Start Navigation'),
@@ -262,10 +265,19 @@ class _MapPageState extends State<MapPage> {
       floatingActionButton: isLoading
           ? null
           : Padding(
-              padding: EdgeInsets.only(right: 100),
-              child: ElevatedButton(
-                onPressed: getPoliline,
-                child: Text('Get Polyline', style: TextStyle(fontSize: 30)),
+              padding: EdgeInsets.only(top: 730, right: 100),
+              child: Column(
+                children: [
+                  ElevatedButton(
+                    onPressed: getPoliline,
+                    child: Text('Get Polyline', style: TextStyle(fontSize: 30)),
+                  ),
+
+                  ElevatedButton(
+                    onPressed: stopLocation,
+                    child: Text('cansle trip', style: TextStyle(fontSize: 30)),
+                  ),
+                ],
               ),
             ),
       body: isLoading

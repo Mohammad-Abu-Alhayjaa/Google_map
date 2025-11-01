@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:google_map/new_Map.dart';
 import 'package:google_map/scoter_map.dart';
 
 void main() {
@@ -15,7 +14,6 @@ class MyApp extends StatelessWidget {
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
         home: MapPage(),
-        //home: GoogleMapWidget(),
         //home: MapPage(),
       ),
     );
